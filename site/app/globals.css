@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* WW/STUDIO — Валерия, фотограф. Дизайн-токены, зафиксированные в 1b
+   (см. project/design-tokens.css в дизайн-бандле — источник истины). */
+@theme {
+  /* Цвета */
+  --color-shell: #f7f5f1;
+  --color-stone: #e0dcd1;
+  --color-viridian: #344945;
+  --color-sky: #d5e3e8;
+  --color-honeydew: #e4e3bc;
+
+  /* Типографика */
+  --font-display: "Cormorant Garamond", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Брейкпоинты: desktop-макет фиксирован на 1280, мобильный порог — 768 */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1280px;
+
+  /* Отступы (доп. к встроенной шкале Tailwind) */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 64px;
+  --spacing-2xl: 96px;
+
+  /* Радиусы и тени */
+  --radius-photo: 0px;
+  --shadow-detail: 0 16px 30px rgba(52, 73, 69, 0.18);
+  --shadow-badge: 0 12px 30px rgba(52, 73, 69, 0.25);
+}
+
+:root {
+  --lightbox-overlay: rgba(20, 28, 26, 0.94);
+}
+
+/* Слой base — так эти правила остаются НИЖЕ утилит Tailwind в каскаде
+   (иначе неслоёные стили побеждают @layer utilities независимо от специфичности,
+   и, например, text-shell перестаёт перекрашивать ссылки). */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  body {
+    background: var(--color-shell);
+    color: var(--color-viridian);
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Фокус-стили обязательны для всех интерактивных элементов */
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-sky);
+    color: var(--color-viridian);
+  }
+}

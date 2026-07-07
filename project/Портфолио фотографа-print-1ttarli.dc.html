@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{--bg:#F7F5F1;--surface:#E0DCD1;--ink:#344945;--cool:#D5E3E8;--warm:#E4E3BC}
+body{margin:0;background:#EDEAE3;font-family:'Inter',sans-serif;color:var(--ink)}
+a{color:var(--ink)}a:hover{color:var(--ink);opacity:.7}
+.serif{font-family:'Cormorant Garamond',serif}
+.lbl{font:500 11px/1 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.6}
+.h-disp{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:.97;letter-spacing:-.01em;color:var(--ink);margin:0}
+.h-disp.i{font-style:italic}
+.body-txt{font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;color:var(--ink);opacity:.85;margin:0}
+.btn{font:500 11px/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 26px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;transition:background .2s,color .2s;display:inline-block;background:transparent}
+.btn:hover{background:var(--ink);color:var(--bg);opacity:1}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.ph{position:relative;overflow:hidden;background:repeating-linear-gradient(135deg,var(--surface) 0 22px,var(--bg) 22px 44px)}
+.ph.warm{background:repeating-linear-gradient(135deg,var(--warm) 0 22px,var(--bg) 22px 44px)}
+.ph.cool{background:repeating-linear-gradient(135deg,var(--cool) 0 22px,var(--bg) 22px 44px)}
+.ph.ink{background:repeating-linear-gradient(135deg,#2a3a37 0 22px,#3d514c 22px 44px)}
+.ph-label{position:absolute;left:14px;bottom:14px;font:500 10px/1.4 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(247,245,241,.88);padding:6px 10px;border-radius:2px}
+.ph.ink .ph-label{color:var(--bg);background:rgba(52,73,69,.55)}
+.frame{background:var(--bg);box-shadow:0 24px 60px rgba(30,40,38,.18);position:relative}
+.frame-d{width:1280px;height:820px;overflow-y:auto;border:1px solid var(--surface)}
+.frame-m{width:380px;height:800px;overflow-y:auto;border-radius:26px;border:1px solid var(--surface)}
+.turn{padding:48px 56px;border-bottom:1px solid rgba(52,73,69,.12)}
+.turn-hd{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}
+.tid{font:600 11px ui-monospace,Menlo,monospace;padding:3px 8px;background:var(--ink);color:var(--bg);border-radius:4px;text-decoration:none}
+.tname{font:600 15px/1.3 'Inter',sans-serif;color:var(--ink)}
+.tsub{font:400 13px/1.5 'Inter',sans-serif;color:var(--ink);opacity:.6;margin:0 0 28px}
+.opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.opt{display:flex;flex-direction:column;gap:12px}
+.oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 8px;background:rgba(52,73,69,.1);color:var(--ink);border-radius:5px;text-decoration:none}
+.olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.4 'Inter',sans-serif;color:rgba(52,73,69,.7)}
+.stack{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+.next{margin:26px 0 0;font:13px/1.6 'Inter',sans-serif;color:rgba(52,73,69,.55)}
+/* --- nav classic (1a) --- */
+.hdr-a{display:flex;align-items:center;justify-content:space-between;padding:26px 48px;border-bottom:1px solid var(--surface)}
+.nav-a{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav-a a{font:500 10.5px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;opacity:.75}
+.nav-a a:hover{opacity:1}
+/* --- rail nav (1b) --- */
+.rail{position:absolute;top:0;left:0;bottom:0;width:64px;border-right:1px solid var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;background:var(--bg);z-index:5}
+.rail-nav{display:flex;flex-direction:column;gap:26px;list-style:none;margin:0;padding:0}
+.rail-nav a{writing-mode:vertical-rl;transform:rotate(180deg);font:500 10px/1 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;opacity:.7}
+.rail-nav a:hover{opacity:1}
+.rail-logo{writing-mode:vertical-rl;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px}
+.badge-cta{width:104px;height:104px;border-radius:999px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;font:500 11px/1.3 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;box-shadow:0 12px 30px rgba(52,73,69,.25)}
+/* --- footer --- */
+.foot{background:var(--ink);color:var(--bg);padding:52px 48px 30px}
+.foot .lbl{color:var(--bg);opacity:.55}
+.foot a{color:var(--bg);text-decoration:none}
+.foot-social{display:flex;gap:10px;flex-wrap:wrap}
+.foot-social a{border:1px solid rgba(247,245,241,.35);border-radius:999px;padding:10px 18px;font:500 10.5px/1 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.foot-social a:hover{background:rgba(247,245,241,.12)}
+.foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid rgba(247,245,241,.18);font:400 11px/1.4 'Inter',sans-serif;opacity:.55;display:flex;justify-content:space-between}
+/* --- gallery / masonry --- */
+.masonry{column-count:3;column-gap:16px;padding:0 48px 48px}
+.masonry.mob{column-count:2;padding:0 20px 28px}
+.mitem{break-inside:avoid;margin-bottom:16px;cursor:pointer}
+.mitem .ph{width:100%}
+.h-s{height:190px}.h-m{height:260px}.h-l{height:340px}
+/* --- lightbox --- */
+.lb{position:absolute;inset:0;background:rgba(20,28,26,.94);display:flex;align-items:center;justify-content:center;z-index:20}
+.lb-img{width:72%;max-width:760px;height:74%}
+.lb-x,.lb-prev,.lb-next{position:absolute;color:var(--bg);background:transparent;border:1px solid rgba(247,245,241,.4);border-radius:999px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:16px/1 'Inter',sans-serif}
+.lb-x{top:20px;right:20px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+.lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:var(--bg);font:400 12px/1.5 'Inter',sans-serif;opacity:.8}
+.mob .lb-img{width:88%;height:56%}
+/* --- tokens --- */
+.tok-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tok-card{background:var(--bg);border:1px solid var(--surface);border-radius:6px;padding:18px 20px}
+.swatch{height:56px;border-radius:4px;margin-bottom:10px}
+code,.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+pre{background:var(--ink);color:var(--bg);padding:20px 24px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.7}
+.tok-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--surface);font-size:13px}
+.tok-row:last-child{border-bottom:none}
+.mono-demo .lbl{font-family:'IBM Plex Mono',monospace;font-weight:500}
+.mono-demo .body-txt{font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.75;letter-spacing:0}
+.mono-demo .ph-label{font-family:'IBM Plex Mono',monospace;text-transform:none;letter-spacing:0;font-weight:400}
+.mono-demo .cta-link{font-family:'IBM Plex Mono',monospace}
+</style></helmet>
+<section class="turn"><div class="turn-hd"><a class="tid" href="#t1">1</a><span class="tname">Концепция</span></div><p class="tsub" style="max-width:760px">Тихая роскошь редакционного плёночного кадра: воздух важнее плотности. Cormorant Garamond несёт эмоцию заголовков — крупно, курсивом на акцентах; Inter в разряженном капсе держит структуру лейблов, навигации и подписей, как в модных редакциях. Сетка асимметрична — кадры разного размера дышат рядом с пустым полем, а не выстраиваются в ровный ряд. Фото пока — тонированные плейсхолдеры в палитре с подписью, что должно быть на месте. Sky и Honeydew появляются только тонкой подложкой бейджей и ховеров — крупные площади всегда Shell/Stone/Viridian. Два варианта Главной ниже расходятся в структуре: 1a — классическая верхняя навигация и центральная симметрия; 1b — редакционная боковая рейл-навигация и асимметричный сплит-герой, ближе к Palmer/Mara Sol.</p></section>
+<section class="turn" id="t1"><div class="turn-hd"><a class="tid" href="#t1">1</a><span class="tname">Главная — 2 варианта</span></div><p class="tsub">Desktop + mobile для каждого. Разная навигация и композиция hero, палитра и типографика — общие.</p>
+<div class="opts">
+<div class="opt" id="1a"><div class="olabel"><a class="oid" href="#1a">1a</a>Классика — верхняя навигация, симметрия</div>
+<div class="stack">
+<div class="frame frame-d"><header class="hdr-a"><span class="serif" style="font-style:italic;font-size:22px">Валерия</span><ul class="nav-a"><sc-for list="{{ navItems }}" as="n"><li><a href="{{ n.h }}">{{ n.l }}</a></li></sc-for></ul><a class="btn solid" href="#">Записаться</a></header>
+<div class="mono-demo" style="padding:56px 48px 32px;display:flex;gap:40px;align-items:flex-start"><div style="width:46%;position:relative"><div class="ph" style="width:100%;height:400px"><div class="ph-label">фото: героический кадр, портрет крупным планом</div></div><div class="ph cool" style="width:130px;height:130px;position:absolute;right:-32px;bottom:-32px;box-shadow:0 16px 30px rgba(52,73,69,.18)"><div class="ph-label" style="font-size:8px;padding:4px 6px">деталь</div></div></div><div style="width:54%;padding-top:24px"><span class="lbl">СЪЁМКА · БЕЗ ПОСТАНОВКИ</span><h1 class="h-disp" style="font-size:30px;line-height:1.15;margin-top:16px;max-width:420px">Свет, который остаётся, когда все расходятся</h1><p class="body-txt" style="margin-top:16px;max-width:380px">Портреты, свадьбы и путешествия — тёплая, честная плёночная эстетика.</p><a class="cta-link" href="#" style="display:inline-block;margin-top:20px;font:500 11px/1 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:5px">Обсудить съёмку</a></div></div>
+<div class="mono-demo" style="padding:64px 48px 16px"><span class="lbl">Что я делаю</span><div class="stack" style="margin-top:24px;gap:28px;align-items:flex-start"><div style="width:58%"><div class="ph" style="width:100%;height:420px"><div class="ph-label">портреты — обложка</div></div><span class="lbl" style="display:block;margin-top:18px">01 — портреты</span><h3 class="h-disp" style="font-size:26px;margin-top:8px">Портреты</h3><p class="body-txt" style="margin-top:8px;max-width:380px">Один человек, естественный свет и тишина в кадре.</p></div><div style="width:42%;margin-top:64px"><div class="ph warm" style="width:100%;height:260px"><div class="ph-label">свадьбы — обложка</div></div><span class="lbl" style="display:block;margin-top:18px">02 — свадьбы</span><h3 class="h-disp" style="font-size:26px;margin-top:8px">Свадьбы</h3><p class="body-txt" style="margin-top:8px">Целый день, собранный в историю без постановочных поз.</p></div></div></div>
+<div style="padding:56px 48px;display:flex;gap:48px;align-items:center" id="about"><div style="flex:1;min-width:280px"><span class="lbl">О себе</span><h2 class="h-disp" style="font-size:36px;margin-top:14px">Валерия — фотограф из Москвы</h2><p class="body-txt" style="margin-top:16px">9 лет в кадре. Я не выстраиваю кадры — я их узнаю. Мне важно, чтобы человек в объективе оставался собой, а не позировал.</p></div><div style="display:flex;gap:14px;flex:1;min-width:280px"><div class="ph cool" style="width:50%;height:280px"><div class="ph-label">портрет автора</div></div><div class="ph" style="width:50%;height:280px;margin-top:40px"><div class="ph-label">атмосферный кадр</div></div></div></div>
+<div class="ph warm" style="height:400px;margin:0 48px 56px;width:calc(100% - 96px)"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><span class="lbl">Путешествия</span><h2 class="h-disp" style="font-size:48px;margin-top:10px">Дорога между съёмками</h2><p class="body-txt" style="margin-top:10px;max-width:420px">Здесь нет клиентов, только свет и настроение.</p><a class="btn" style="margin-top:18px" href="#">Смотреть галерею →</a></div><div class="ph-label">путешествия — атмосферный блок</div></div>
+<footer class="foot"><div class="stack" style="gap:56px"><div><span class="lbl">Контакты</span><p class="body-txt" style="color:var(--bg);opacity:.9;margin-top:12px">hello@valeria.photo<br>+7 999 123-45-67<br>Москва и область</p></div><div><span class="lbl">Соцсети</span><div class="foot-social" style="margin-top:12px"><sc-for list="{{ socials }}" as="s"><a href="#">{{ s }}</a></sc-for></div></div></div><div class="foot-bottom"><span>© 2026 Валерия</span><span>Фото · Москва и область</span></div></footer>
+</div>
+<div class="frame frame-m"><header style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--surface)"><span class="serif" style="font-style:italic;font-size:19px">Валерия</span><span class="lbl">Меню ≡</span></header>
+<div class="ph ink" style="height:360px"><div style="position:absolute;left:20px;bottom:26px;right:20px"><h1 class="h-disp i" style="font-size:36px;color:var(--bg)">Свет, который остаётся</h1><a class="btn" style="margin-top:16px;border-color:var(--bg);color:var(--bg);display:block;text-align:center" href="#">Обсудить съёмку</a></div><div class="ph-label">hero — мобайл</div></div>
+<div style="padding:32px 20px 8px"><span class="lbl">Что я делаю</span><div style="margin-top:16px;display:flex;flex-direction:column;gap:24px"><div><div class="ph" style="height:220px"><div class="ph-label">портреты</div></div><h3 class="h-disp" style="font-size:24px;margin-top:12px">Портреты</h3><p class="body-txt" style="margin-top:6px">Один человек, естественный свет и тишина в кадре.</p></div><div><div class="ph warm" style="height:220px"><div class="ph-label">свадьбы</div></div><h3 class="h-disp" style="font-size:24px;margin-top:12px">Свадьбы</h3><p class="body-txt" style="margin-top:6px">Целый день, собранный в историю без постановочных поз.</p></div></div></div>
+<div style="padding:32px 20px"><span class="lbl">О себе</span><h2 class="h-disp" style="font-size:26px;margin-top:12px">Валерия — фотограф из Москвы</h2><p class="body-txt" style="margin-top:12px">9 лет в кадре. Я не выстраиваю кадры — я их узнаю.</p><div class="ph cool" style="height:220px;margin-top:16px"><div class="ph-label">портрет автора</div></div></div>
+<div class="ph warm" style="height:300px;margin:0 20px 32px;width:calc(100% - 40px)"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px"><span class="lbl">Путешествия</span><h2 class="h-disp" style="font-size:28px;margin-top:8px">Дорога между съёмками</h2><a class="btn" style="margin-top:14px" href="#">Смотреть галерею →</a></div><div class="ph-label">путешествия</div></div>
+<footer class="foot" style="padding:36px 20px 24px"><span class="lbl">Контакты</span><p class="body-txt" style="color:var(--bg);opacity:.9;margin-top:10px">hello@valeria.photo<br>+7 999 123-45-67<br>Москва и область</p><div class="foot-social" style="margin-top:16px"><sc-for list="{{ socials }}" as="s"><a href="#">{{ s }}</a></sc-for></div><div class="foot-bottom"><span>© 2026 Валерия</span></div></footer>
+</div>
+</div>
+</div>
+<div class="opt" id="1b"><div class="olabel"><a class="oid" href="#1b">1b</a>Editorial rail — боковая навигация, сплит-герой</div>
+<div class="stack">
+<div class="frame frame-d" style="padding-left:64px"><div class="rail"><span class="rail-logo">Валерия</span><ul class="rail-nav"><sc-for list="{{ navItems }}" as="n"><li><a href="{{ n.h }}">{{ n.l }}</a></li></sc-for></ul><span class="lbl" style="writing-mode:vertical-rl">MSK</span></div>
+<div style="display:flex;gap:0;height:600px"><div class="ph ink" style="width:58%;height:100%"><div class="ph-label">героический портрет</div></div><div style="width:42%;padding:64px 48px;display:flex;flex-direction:column;justify-content:center;position:relative"><span class="lbl">Портреты · Свадьбы · Путешествия</span><h1 class="h-disp i" style="font-size:52px;margin-top:16px">Тишина в кадре, честность в свете</h1><p class="body-txt" style="margin-top:18px">Плёночная эстетика без постановки — портрет, свадьба, дорога.</p><a class="badge-cta" style="position:absolute;right:32px;bottom:-52px" href="#">Записаться</a></div></div>
+<div style="padding:96px 0 16px"><span class="lbl" style="margin-left:48px">Что я делаю</span><div class="stack" style="margin-top:20px;gap:0;align-items:stretch;width:100%"><div style="width:50%"><div class="ph" style="width:100%;height:380px"><div class="ph-label">портреты — обложка</div></div><h3 class="h-disp" style="font-size:30px;margin-top:18px;margin-left:48px">Портреты</h3><p class="body-txt" style="margin-top:8px;margin-left:48px;max-width:380px">Один человек, естественный свет и тишина в кадре.</p></div><div style="width:50%"><div class="ph warm" style="width:100%;height:380px"><div class="ph-label">свадьбы — обложка</div></div><h3 class="h-disp" style="font-size:30px;margin-top:18px;margin-right:48px">Свадьбы</h3><p class="body-txt" style="margin-top:8px;margin-right:48px">Целый день без постановочных поз.</p></div></div></div>
+<div style="padding:56px 48px;display:flex;gap:24px;align-items:flex-start" id="about"><div style="flex:1"><span class="lbl">О себе</span><h2 class="h-disp" style="font-size:38px;margin-top:14px">Валерия<br>9 лет в кадре</h2><p class="body-txt" style="margin-top:16px;max-width:340px">Я не выстраиваю кадры — я их узнаю. Мне важно, чтобы человек оставался собой.</p></div><div class="ph cool" style="width:220px;height:300px"><div class="ph-label">портрет автора</div></div><div class="ph" style="width:180px;height:240px;margin-top:60px"><div class="ph-label">атмосферный кадр</div></div></div>
+<div class="ph warm" style="height:420px;margin:0 0 0 0"><div style="position:absolute;left:64px;bottom:56px"><span class="lbl">Путешествия</span><h2 class="h-disp" style="font-size:56px;margin-top:8px">Дорога между съёмками</h2><a class="btn" style="margin-top:16px" href="#">Смотреть галерею →</a></div><div class="ph-label">путешествия — атмосферный блок</div></div>
+<footer class="foot"><div class="stack" style="gap:56px"><div><span class="lbl">Контакты</span><p class="body-txt" style="color:var(--bg);opacity:.9;margin-top:12px">hello@valeria.photo<br>+7 999 123-45-67<br>Москва и область</p></div><div><span class="lbl">Соцсети</span><div class="foot-social" style="margin-top:12px"><sc-for list="{{ socials }}" as="s"><a href="#">{{ s }}</a></sc-for></div></div></div><div class="foot-bottom"><span>© 2026 Валерия</span><span>Фото · Москва и область</span></div></footer>
+</div>
+</div>
+<div class="frame frame-m"><div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--surface)"><span class="serif" style="font-style:italic;font-size:18px">Валерия</span><div style="display:flex;gap:10px"><sc-for list="{{ navItems }}" as="n" hint-placeholder-count="3"><span class="lbl" style="opacity:.5">{{ n.l }}</span></sc-for></div></div>
+<div style="display:flex;flex-direction:column"><div class="ph ink" style="height:280px"><div class="ph-label">героический портрет</div></div><div style="padding:28px 20px;position:relative"><span class="lbl">Портреты · Свадьбы · Путешествия</span><h1 class="h-disp i" style="font-size:30px;margin-top:12px">Тишина в кадре, честность в свете</h1><a class="badge-cta" style="width:80px;height:80px;font-size:10px;position:absolute;right:20px;top:-40px" href="#">Записаться</a></div></div>
+<div style="padding:24px 20px 8px"><span class="lbl">Что я делаю</span><div style="margin-top:16px;display:flex;flex-direction:column;gap:24px"><div><div class="ph" style="height:220px"><div class="ph-label">портреты</div></div><h3 class="h-disp" style="font-size:22px;margin-top:12px">Портреты</h3></div><div><div class="ph warm" style="height:220px"><div class="ph-label">свадьбы</div></div><h3 class="h-disp" style="font-size:22px;margin-top:12px">Свадьбы</h3></div></div></div>
+<div style="padding:28px 20px"><span class="lbl">О себе</span><h2 class="h-disp" style="font-size:24px;margin-top:12px">Валерия, 9 лет в кадре</h2><p class="body-txt" style="margin-top:10px">Я не выстраиваю кадры — я их узнаю.</p><div class="ph cool" style="height:200px;margin-top:14px"><div class="ph-label">портрет автора</div></div></div>
+<div class="ph warm" style="height:280px;margin-bottom:24px"><div style="position:absolute;left:20px;bottom:24px"><span class="lbl">Путешествия</span><h2 class="h-disp" style="font-size:24px;margin-top:8px">Дорога между съёмками</h2></div><div class="ph-label">путешествия</div></div>
+<footer class="foot" style="padding:32px 20px 24px"><span class="lbl">Контакты</span><p class="body-txt" style="color:var(--bg);opacity:.9;margin-top:10px">hello@valeria.photo<br>+7 999 123-45-67<br>Москва и область</p><div class="foot-social" style="margin-top:14px"><sc-for list="{{ socials }}" as="s"><a href="#">{{ s }}</a></sc-for></div></footer>
+</div>
+</div>
+</div>
+</div>
+<p class="next">Дальше можно: «сделать hero 1b без циркульного бейджа», «объединить рейл-навигацию 1b с классическим hero 1a», «третий вариант с полностью тёмным viridian-фоном»</p>
+</section>
+<section class="turn" id="t2"><div class="turn-hd"><a class="tid" href="#t2">2</a><span class="tname">Галерея ниши «Портреты» + лайтбокс</span></div><p class="tsub">Масонри-сетка с разными по высоте кадрами, клик по фото открывает полноэкранный просмотр со стрелками, подписью и закрытием.</p>
+<div class="stack">
+<div class="frame frame-d" style="position:relative"><header class="hdr-a"><span class="serif" style="font-style:italic;font-size:22px">Валерия</span><ul class="nav-a"><sc-for list="{{ navItems }}" as="n"><li><a href="{{ n.h }}">{{ n.l }}</a></li></sc-for></ul><a class="btn solid" href="#">Записаться</a></header>
+<div style="padding:48px 48px 32px"><span class="lbl">Портфолио</span><h1 class="h-disp" style="font-size:44px;margin-top:12px">Портреты</h1><p class="body-txt" style="margin-top:10px;max-width:520px">Естественный свет, минимум постановки — каждый кадр про человека, а не про декорацию.</p></div>
+<div class="masonry"><sc-for list="{{ galleryImagesD }}" as="img" hint-placeholder-count="9"><div class="mitem" onClick="{{ img.open }}"><div class="ph {{ img.tone }} {{ img.size }}"><div class="ph-label">{{ img.caption }}</div></div></div></sc-for></div>
+<sc-if value="{{ lbDesktopOpen }}"><div class="lb"><div class="lb-x" onClick="{{ closeLb }}">✕</div><div class="lb-prev" onClick="{{ prevD }}">←</div><div class="lb-next" onClick="{{ nextD }}">→</div><div class="lb-img ph {{ currentD.tone }}"><div class="ph-label">{{ currentD.caption }}</div></div><div class="lb-cap">{{ currentD.caption }} · {{ lbDesktopIndexLabel }}</div></div></sc-if>
+</div>
+<div class="frame frame-m" style="position:relative"><header style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--surface)"><span class="serif" style="font-style:italic;font-size:19px">Валерия</span><span class="lbl">Меню ≡</span></header>
+<div style="padding:24px 20px 16px"><span class="lbl">Портфолио</span><h1 class="h-disp" style="font-size:28px;margin-top:10px">Портреты</h1></div>
+<div class="masonry mob"><sc-for list="{{ galleryImagesM }}" as="img" hint-placeholder-count="9"><div class="mitem" onClick="{{ img.open }}"><div class="ph {{ img.tone }} {{ img.size }}"><div class="ph-label">{{ img.caption }}</div></div></div></sc-for></div>
+<sc-if value="{{ lbMobileOpen }}"><div class="lb mob"><div class="lb-x" onClick="{{ closeLb }}">✕</div><div class="lb-prev" onClick="{{ prevM }}">←</div><div class="lb-next" onClick="{{ nextM }}">→</div><div class="lb-img ph {{ currentM.tone }}"><div class="ph-label">{{ currentM.caption }}</div></div><div class="lb-cap">{{ currentM.caption }} · {{ lbMobileIndexLabel }}</div></div></sc-if>
+</div>
+</div>
+<p class="next">Клик по любому кадру открывает лайтбокс, стрелки листают, ✕ закрывает. Дальше можно: «добавить свайпы жестами на мобиле», «показать состояние загрузки/пусто»</p>
+</section>
+<section class="turn"><div class="turn-hd"><span class="tname">Токены дизайн-системы</span></div><p class="tsub">Для переноса в tailwind.config — цвета, типографика, сетка, состояния, лайтбокс.</p>
+<div class="tok-grid">
+<div class="tok-card"><span class="lbl">Цвета</span><div style="margin-top:14px"><sc-for list="{{ tokenColors }}" as="c"><div class="tok-row"><span class="mono">--color-{{ c.role }}</span><span class="mono">{{ c.hex }}</span></div><div class="swatch" style="background:{{ c.hex }}"></div></sc-for></div></div>
+<div class="tok-card"><span class="lbl">Типографика</span><div style="margin-top:14px"><sc-for list="{{ tokenType }}" as="t"><div class="tok-row"><span>{{ t.name }}</span><span class="mono">{{ t.spec }}</span></div></sc-for></div></div>
+<div class="tok-card"><span class="lbl">Сетка и брейкпоинты</span><div style="margin-top:14px"><sc-for list="{{ tokenGrid }}" as="g"><div class="tok-row"><span>{{ g.name }}</span><span class="mono">{{ g.spec }}</span></div></sc-for></div></div>
+<div class="tok-card"><span class="lbl">Отступы</span><div style="margin-top:14px"><sc-for list="{{ tokenSpace }}" as="s"><div class="tok-row"><span class="mono">--space-{{ s.name }}</span><span class="mono">{{ s.px }}</span></div></sc-for></div></div>
+<div class="tok-card"><span class="lbl">Радиусы и тени</span><div style="margin-top:14px"><sc-for list="{{ tokenRadShadow }}" as="r"><div class="tok-row"><span class="mono">{{ r.name }}</span><span class="mono">{{ r.spec }}</span></div></sc-for></div></div>
+<div class="tok-card"><span class="lbl">Состояния кнопки/карточки</span><div style="margin-top:14px"><sc-for list="{{ tokenStates }}" as="st"><div class="tok-row"><span>{{ st.name }}</span><span class="mono">{{ st.spec }}</span></div></sc-for></div></div>
+</div>
+<div style="margin-top:24px"><span class="lbl">Лайтбокс</span><p class="body-txt" style="margin-top:10px">Оверлей rgba(20,28,26,.94) поверх контента, изображение до 760px по ширине / 74% высоты, стрелки и закрытие — контурные круглые кнопки 40×40 на Shell, подпись по центру снизу. Клавиатура: ← → ESC; на мобильном — свайп.</p></div>
+<pre style="margin-top:24px"><code>{{ tokenCssVars }}</code></pre>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    lbDesktopOpen: false, lbDesktopIndex: 0,
+    lbMobileOpen: false, lbMobileIndex: 0
+  };
+  openLb = (which, i) => {
+    if (which === 'd') this.setState({ lbDesktopOpen: true, lbDesktopIndex: i });
+    else this.setState({ lbMobileOpen: true, lbMobileIndex: i });
+  };
+  closeLb = () => this.setState({ lbDesktopOpen: false, lbMobileOpen: false });
+  stepLb = (which, dir) => {
+    const n = this.galleryImages().length;
+    if (which === 'd') this.setState(s => ({ lbDesktopIndex: (s.lbDesktopIndex + dir + n) % n }));
+    else this.setState(s => ({ lbMobileIndex: (s.lbMobileIndex + dir + n) % n }));
+  };
+  galleryImages() {
+    return [
+      { tone: '', size: 'h-l', caption: 'Ирина, студийный свет' },
+      { tone: 'cool', size: 'h-m', caption: 'Портрет у окна' },
+      { tone: 'warm', size: 'h-s', caption: 'Деталь — руки' },
+      { tone: '', size: 'h-m', caption: 'Портрет в интерьере' },
+      { tone: 'ink', size: 'h-l', caption: 'Чёрно-белый кадр' },
+      { tone: 'cool', size: 'h-s', caption: 'Портрет на улице' },
+      { tone: 'warm', size: 'h-m', caption: 'Дневной свет' },
+      { tone: '', size: 'h-s', caption: 'Крупный план' },
+      { tone: 'cool', size: 'h-l', caption: 'Портрет, вечер' }
+    ];
+  }
+  renderVals() {
+    const gi = this.galleryImages();
+    const giD = gi.map((img, i) => ({ ...img, open: () => this.openLb('d', i) }));
+    const giM = gi.map((img, i) => ({ ...img, open: () => this.openLb('m', i) }));
+    const navItems = [
+      { l: 'Главная', h: '#' }, { l: 'О себе', h: '#about' }, { l: 'Портреты', h: '#' },
+      { l: 'Свадьбы', h: '#' }, { l: 'Путешествия', h: '#' }, { l: 'Услуги', h: '#' }, { l: 'Контакты', h: '#' }
+    ];
+    const socials = ['Instagram', 'Telegram', 'WhatsApp', 'VK'];
+    return {
+      navItems, socials, galleryImagesD: giD, galleryImagesM: giM,
+      lbDesktopOpen: this.state.lbDesktopOpen,
+      lbMobileOpen: this.state.lbMobileOpen,
+      currentD: gi[this.state.lbDesktopIndex] || gi[0],
+      currentM: gi[this.state.lbMobileIndex] || gi[0],
+      lbDesktopIndexLabel: (this.state.lbDesktopIndex + 1) + ' / ' + gi.length,
+      lbMobileIndexLabel: (this.state.lbMobileIndex + 1) + ' / ' + gi.length,
+      closeLb: this.closeLb,
+      prevD: () => this.stepLb('d', -1), nextD: () => this.stepLb('d', 1),
+      prevM: () => this.stepLb('m', -1), nextM: () => this.stepLb('m', 1),
+      tokenColors: [
+        { role: 'bg (Shell)', hex: '#F7F5F1' }, { role: 'surface (Stone)', hex: '#E0DCD1' },
+        { role: 'ink (Viridian)', hex: '#344945' }, { role: 'accent-cool (Sky)', hex: '#D5E3E8' },
+        { role: 'accent-warm (Honeydew)', hex: '#E4E3BC' }
+      ],
+      tokenType: [
+        { name: 'display / h1', spec: '64–96px / 0.97 / -0.01em, Cormorant' },
+        { name: 'h2', spec: '36–56px / 1.0, Cormorant' },
+        { name: 'h3', spec: '22–30px / 1.1, Cormorant' },
+        { name: 'label', spec: '10.5–11px / 1.0 / .14–.16em, Inter 500 caps' },
+        { name: 'body', spec: '15–16px / 1.7, Inter 400' },
+        { name: 'small', spec: '12–13px / 1.5, Inter 400' }
+      ],
+      tokenGrid: [
+        { name: 'container max', spec: '1280px' }, { name: 'gutter', spec: '48px / 24px mobile' },
+        { name: 'bp sm', spec: '390px' }, { name: 'bp md', spec: '768px' }, { name: 'bp lg', spec: '1280px' }
+      ],
+      tokenSpace: [
+        { name: 'xs', px: '8px' }, { name: 'sm', px: '16px' }, { name: 'md', px: '24px' },
+        { name: 'lg', px: '48px' }, { name: 'xl', px: '64px' }, { name: '2xl', px: '96px' }
+      ],
+      tokenRadShadow: [
+        { name: 'radius-sm', spec: '2–4px (фото-подпись)' }, { name: 'radius-full', spec: '999px (кнопки, бейдж)' },
+        { name: 'shadow-frame', spec: '0 24px 60px rgba(30,40,38,.18)' }, { name: 'shadow-badge', spec: '0 12px 30px rgba(52,73,69,.25)' }
+      ],
+      tokenStates: [
+        { name: 'button default', spec: 'border 1px ink, transparent' },
+        { name: 'button hover', spec: 'bg ink, text shell' },
+        { name: 'button focus', spec: '2px outline sky, offset 2px' },
+        { name: 'link default/hover', spec: 'ink / opacity .7' },
+        { name: 'card hover', spec: 'фото — лёгкое затемнение подписи' }
+      ],
+      tokenCssVars: ':root{\n  --color-bg:#F7F5F1;\n  --color-surface:#E0DCD1;\n  --color-ink:#344945;\n  --color-accent-cool:#D5E3E8;\n  --color-accent-warm:#E4E3BC;\n  --radius-sm:4px;\n  --radius-full:999px;\n  --space-xs:8px;--space-sm:16px;--space-md:24px;--space-lg:48px;--space-xl:64px;--space-2xl:96px;\n}'
+    };
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Портфолио фотографа";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
